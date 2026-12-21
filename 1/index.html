@@ -2,11 +2,12 @@
 <html lang="fr">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
 <meta name="theme-color" content="#FFFFFF">
 <title>Sky Chest</title>
 <style>
-html,body{margin:0;height:100%;background:#FFFFFF;overflow:hidden}
+html,body{margin:0;height:100%;background:#FFFFFF;overflow:hidden;touch-action:manipulation;-webkit-text-size-adjust:100%}
+*{touch-action:manipulation;-webkit-tap-highlight-color:transparent}
 #stage{position:absolute;width:390px;height:844px;transform-origin:0 0;overflow:hidden}
 #stage>dc-host>div{height:100%}
 #start{position:absolute;inset:0;z-index:5;border:0;padding:0;margin:0;width:100%;height:100%;background:#FFFFFF url(media/premiere.png) center/cover no-repeat;image-rendering:pixelated;cursor:pointer;font-family:'IBM Plex Mono',monospace}
