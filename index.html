@@ -1,1 +1,298 @@
-<!DOCTYPE html><html lang="fr"><head><meta charset="utf-8"><meta http-equiv="refresh" content="0; url=1/"><title>Sky Chest</title></head><body></body></html>
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<meta name="theme-color" content="#FFFFFF">
+<title>Sky Chest</title>
+<style>
+html,body{margin:0;height:100%;background:#FFFFFF;overflow:hidden;touch-action:manipulation;-webkit-text-size-adjust:100%}
+*{touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+#stage{position:absolute;width:390px;height:844px;transform-origin:0 0;overflow:hidden}
+#stage>dc-host>div{height:100%}
+#start{position:absolute;inset:0;z-index:5;border:0;padding:0;margin:0;width:100%;height:100%;background:#FFFFFF url(media/premiere.png) center/cover no-repeat;image-rendering:pixelated;cursor:pointer;font-family:'IBM Plex Mono',monospace}
+#start span{position:absolute;left:50%;bottom:64px;transform:translateX(-50%);background:#FFFFFF;border:1px solid #111111;color:#111111;font-size:15px;font-weight:600;padding:12px 22px;white-space:nowrap}
+</style>
+<script>window.DC_MAIN="Main";window.DC_START={"music": "media/musique2.mp4", "valid": "media/valide.mp4", "vol": 0.4};window.DC_SOURCES={"Main": "<!doctype html>\n<html lang=\"fr\">\n<head>\n<meta charset=\"utf-8\">\n<title>Sky Chest, accueil D5 musique cowboy<\/title>\n<script src=\"./support.js\"><\/script>\n<\/head>\n<body>\n<x-dc>\n<helmet>\n<link rel=\"stylesheet\" href=\"https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;600&display=swap\">\n<style>\nbody{margin:0}\nbutton{font-family:inherit;cursor:pointer}\n@keyframes flotteT{0%,100%{transform:translateY(0)}50%{transform:translateY(-5px)}}\n@media (prefers-reduced-motion: reduce){.flt{animation:none!important}}\n<\/style>\n<\/helmet>\n<div onClick=\"{{music}}\" onMouseMove=\"{{music}}\" style=\"position:relative;width:390px;height:100%;overflow:hidden;background:#FFFFFF;font-family:'IBM Plex Mono',monospace;color:#111111\">\n<audio id=\"musD5\" src=\"media/musique2.mp4\" preload=\"auto\"><\/audio>\n<div style=\"position:absolute;left:0;top:0;width:390px;height:100%\">\n<video src=\"media/boucle.mp4\" autoplay loop muted playsinline aria-hidden=\"true\" style=\"position:absolute;inset:0;width:100%;height:100%;object-fit:cover\"><\/video>\n<sc-if value=\"{{showIntro}}\" hint-placeholder-val=\"{{false}}\"><video src=\"media/intro.mp4\" onPlaying=\"{{introOn}}\" autoplay muted playsinline aria-hidden=\"true\" style=\"position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:{{introOp}};transition:opacity .8s ease\"><\/video><\/sc-if>\n<sc-if value=\"{{wait}}\" hint-placeholder-val=\"{{true}}\"><img src=\"media/premiere.png\" alt=\"\" style=\"position:absolute;inset:0;width:100%;height:100%;object-fit:cover;image-rendering:pixelated\"><\/sc-if>\n<sc-if value=\"{{showStart}}\" hint-placeholder-val=\"{{true}}\"><button onClick=\"{{begin}}\" style=\"position:absolute;left:50%;bottom:64px;transform:translateX(-50%);background:#FFFFFF;border:1px solid #111111;color:#111111;font-family:inherit;font-size:15px;font-weight:600;padding:12px 22px;white-space:nowrap\">Toucher pour commencer<\/button><\/sc-if>\n<\/div>\n<img class=\"flt\" src=\"media/titre.webp\" alt=\"Sky Chest\" style=\"position:absolute;left:{{titleL}};top:{{titleTop}};width:{{titleW}};image-rendering:pixelated;opacity:{{titleOp}};transition:top 1.1s cubic-bezier(.2,.8,.2,1),width 1.1s cubic-bezier(.2,.8,.2,1),left 1.1s cubic-bezier(.2,.8,.2,1),opacity 2.6s ease;animation:flotteT 4s ease-in-out infinite\">\n\n<div style=\"position:absolute;left:0;right:0;bottom:0;height:{{panelH}};background:#FFFFFF;overflow:hidden;transition:height .9s cubic-bezier(.2,.8,.2,1)\">\n<div style=\"box-sizing:border-box;padding:16px 22px;display:flex;flex-direction:column;gap:14px;opacity:{{pinOp}};transition:opacity .3s ease\"><div style=\"border-top:1px solid #E6E2DA;padding-top:12px;font-size:12px;color:#77736B;letter-spacing:0.08em;text-transform:uppercase\">Mon code<\/div><div style=\"display:flex;justify-content:center;gap:10px\">\n<sc-for list=\"{{dots}}\" as=\"d\" hint-placeholder-count=\"4\"><span style=\"width:40px;height:40px;box-sizing:border-box;border:1px solid {{d.bd}};display:flex;align-items:center;justify-content:center\"><span style=\"width:10px;height:10px;background:{{d.bg}}\"><\/span><\/span><\/sc-for><\/div>\n<div style=\"display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px\">\n<sc-for list=\"{{keys}}\" as=\"k\" hint-placeholder-count=\"12\"><sc-if value=\"{{k.show}}\" hint-placeholder-val=\"{{true}}\"><button onClick=\"{{k.pick}}\" style=\"height:40px;border:1px solid #111111;background:#FFFFFF;font-size:15px;font-weight:600;color:#111111\">{{k.label}}<\/button><\/sc-if><sc-if value=\"{{k.empty}}\" hint-placeholder-val=\"{{false}}\"><button onClick=\"{{replay}}\" style=\"height:40px;border:0;background:transparent;font-size:12px;color:#77736B\">revoir<\/button><\/sc-if><\/sc-for><\/div><\/div><\/div>\n<div style=\"position:absolute;inset:0;opacity:{{appOp}};pointer-events:{{appPe}};transition:opacity .7s ease .3s\"><dc-import name=\"M1_Lignes\" hint-size=\"390px,844px\"><\/dc-import><\/div>\n<\/div>\n<\/x-dc>\n<script type=\"text/x-dc\" data-dc-script data-props='{\"$preview\":{\"width\":390,\"height\":844}}'>\nconst THEME={\"vol\": 0.4, \"fg\": \"#111111\", \"line\": \"#C9C5BC\", \"panel\": 300, \"music\": \"media/musique2.mp4\", \"valid\": \"media/valide.mp4\", \"aid\": \"musD5\"};\n\nclass Component extends DCLogic {\nconstructor(p){super(p);const f=THEME.freeze;\nthis.state=f===undefined?{phase:-1,tstate:0,code:\"\"}:{phase:f,tstate:f>=1?2:(f===0?1:0),code:\"\"};}\ncomponentDidMount(){try{this.mu=window.__preMusic||new Audio(THEME.music);this.mu.preload='auto';this.mu.loop=true;this.wantSound=!!window.__preMusic;this.a=window.__preAC||null;this.sv=window.__preValid||new Audio(THEME.valid);this.sv.preload='auto';window.__skyMu=window.__skyMu||{};window.__skyMu[THEME.aid]=this.mu;}catch(e){}setTimeout(()=>this.go(),50);}\nstartMusic(){const au=this.mu;if(!au)return;if(window.__preMusic===au&&!au.paused){return;}try{au.currentTime=0;au.volume=(THEME.vol||0.7);const p=au.play();if(p&&p.catch)p.catch(()=>{});}catch(e){}}\nmusic(){const au=this.mu;if(au&&au.paused&&this.state.phase>=0&&this.state.phase<2&&!this.fading){const el=this.t0?(Date.now()-this.t0)/1000:0;try{au.volume=(THEME.vol||0.7);}catch(e){}try{const p=au.play();if(p&&p.catch)p.catch(()=>{});}catch(e){}try{if(el<28&&au.readyState>0)au.currentTime=el;}catch(e){}}}\nleave(){const au=this.mu;if(au&&!au.paused&&!this.fading)au.pause();}\nfadeOut(){const au=this.mu;if(!au)return;this.fading=true;const v0=au.volume;let k=0;clearInterval(this.fi);this.fi=setInterval(()=>{k++;au.volume=Math.max(0,v0*(1-k/24));if(k>=24){clearInterval(this.fi);au.pause();}},60);}\ncomponentWillUnmount(){(this.tm||[]).forEach(clearTimeout);clearInterval(this.fi);if(this.mu)this.mu.pause();}\nac(){try{if(!this.a)this.a=new (window.AudioContext||window.webkitAudioContext)();if(this.a.state!==\"running\")this.a.resume();}catch(e){}return this.a;}\ntick(){const a=this.ac();if(!a)return;try{const t=a.currentTime,n=Math.floor(a.sampleRate*0.025),b=a.createBuffer(1,n,a.sampleRate),d=b.getChannelData(0);for(let i=0;i<n;i++)d[i]=(Math.random()*2-1)*Math.pow(1-i/n,8);\nconst s=a.createBufferSource(),f=a.createBiquadFilter(),g=a.createGain();s.buffer=b;f.type=\"bandpass\";f.frequency.value=2600;f.Q.value=1.4;g.gain.value=0.55;s.connect(f);f.connect(g);g.connect(a.destination);s.start(t);}catch(e){}}\nchime(){const a=this.ac();if(!a)return;try{[[784,0],[1047,0.12],[1319,0.24]].forEach(([fq,dl])=>{const t=a.currentTime+dl,o=a.createOscillator(),g=a.createGain();o.type=\"sine\";o.frequency.value=fq;g.gain.setValueAtTime(0.0001,t);g.gain.exponentialRampToValueAtTime(0.12,t+0.01);g.gain.exponentialRampToValueAtTime(0.0001,t+0.5);o.connect(g);g.connect(a.destination);o.start(t);o.stop(t+0.55);});}catch(e){}}\ngo(){const s=this.state;if(s.phase!==-1||THEME.freeze!==undefined)return;(this.tm||[]).forEach(clearTimeout);this.ac();\nthis.fading=false;clearInterval(this.fi);const ua=navigator.userActivation;if(this.wantSound||(ua&&ua.isActive))this.startMusic();\nconst rm=window.matchMedia&&window.matchMedia(\"(prefers-reduced-motion: reduce)\").matches;\nif(rm){this.setState({phase:1,tstate:2});return;}\nthis.t0=Date.now();this.setState({phase:0,tstate:0,on:false});\nthis.tm=[setTimeout(()=>this.setState({tstate:1}),3600),setTimeout(()=>this.setState({phase:1,tstate:2}),10000)];}\nbegin(){if(this.state.phase!==-1)return;this.wantSound=true;this.startMusic();this.go();}\nreplay(){(this.tm||[]).forEach(clearTimeout);if(this.mu)this.mu.pause();this.wantSound=true;if(THEME.freeze!==undefined){this.setState({code:\"\"});return;}this.setState({phase:-1,tstate:0,code:\"\"});setTimeout(()=>this.go(),60);}\npress(d){const s=this.state;if(s.phase!==1||s.code.length>=4)return;this.tick();const c=s.code+d;this.setState({code:c});\nif(c.length===4){this.tm=this.tm||[];this.tm.push(setTimeout(()=>{try{if(this.sv){this.sv.currentTime=0;this.sv.volume=0.9;const p=this.sv.play();if(p&&p.catch)p.catch(()=>this.chime());}else this.chime();}catch(e){this.chime();}this.fadeOut();this.setState({phase:2});},250));}}\nback(){if(this.state.phase!==1)return;this.tick();this.setState({code:this.state.code.slice(0,-1)});}\nrenderVals(){const s=this.state,T=THEME;\nconst keys=[\"1\",\"2\",\"3\",\"4\",\"5\",\"6\",\"7\",\"8\",\"9\",\"\",\"0\",\"←\"].map(k=>({label:k,show:k!==\"\",empty:k===\"\",pick:()=>k===\"←\"?this.back():this.press(k)}));\nconst dots=[0,1,2,3].map(i=>({bg:i<s.code.length?T.fg:\"transparent\",bd:i===s.code.length&&s.phase===1?T.fg:T.line}));\nconst tp=[[30,330,\"0\"],[15,360,\"1\"],[30,350,\"1\"]][s.tstate];\nreturn {keys,dots,wait:s.phase===-1||(s.phase===0&&!s.on),introOn:()=>{if(!this.state.on&&!this.onT)this.onT=setTimeout(()=>{this.onT=null;this.setState({on:true});},150);},showIntro:s.phase===0||(s.phase===1&&T.freeze===undefined),introOp:s.phase===0?\"1\":\"0\",\ntitleTop:(s.tstate===1?250:24)+\"px\",titleW:tp[1]+\"px\",titleL:((390-tp[1])/2)+\"px\",titleOp:(s.phase<2?tp[2]:\"0\"),\npinOp:s.phase===1?\"1\":\"0\",panelH:(s.phase===2?\"100%\":(s.phase===1?T.panel:0)+\"px\"),\nappOp:s.phase===2?\"1\":\"0\",appPe:s.phase===2?\"auto\":\"none\",go:()=>this.go(),begin:()=>this.begin(),showStart:false,replay:()=>this.replay(),music:()=>this.music(),leave:()=>this.leave()};}\n}\n<\/script>\n<\/body>\n<\/html>\n", "M1_Lignes": "<!doctype html>\n<html lang=\"fr\">\n<head>\n<meta charset=\"utf-8\">\n<title>N1 · Relevé : trois lignes, comme une banque<\/title>\n<script src=\"./support.js\"><\/script>\n<\/head>\n<body>\n<x-dc>\n<helmet>\n<link rel=\"stylesheet\" href=\"https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;600&display=swap\">\n<style>\nbody{margin:0}\nbutton{font-family:inherit;cursor:pointer}\n<\/style>\n<\/helmet>\n<div style=\"position:relative;width:390px;height:100%;box-sizing:border-box;display:flex;flex-direction:column;background:#FFFFFF;font-family:'IBM Plex Mono',monospace;color:#111111;overflow:hidden\"><div style=\"flex:1;min-height:0;overflow-y:auto;overflow-x:hidden\"><sc-if value=\"{{pHome}}\" hint-placeholder-val=\"{{true}}\"><div style=\"box-sizing:border-box;padding:18px 22px 26px;display:flex;flex-direction:column;gap:14px\"><div style=\"display:flex;align-items:center;gap:14px;height:181px\"><img src=\"media/ile.webp\" alt=\"L'île\" style=\"width:132px;height:132px;object-fit:cover;object-position:50% 0%;image-rendering:pixelated\"><div style=\"min-width:0\"><div style=\"font-size:12px;color:#77736B;letter-spacing:0.08em;text-transform:uppercase;\">Patrimoine<\/div><div style=\"display:flex;align-items:baseline;gap:2px;white-space:nowrap\"><span style=\"font-size:{{heroFs}};font-weight:600;line-height:1.1\">{{totInt}}<\/span><span style=\"font-size:11px\">{{totDec}}<\/span><span style=\"font-size:{{heroZ}};font-weight:600;margin-left:5px\">Z<\/span><\/div><div style=\"font-size:12px;color:#77736B;margin-top:4px\">{{totFr}} CHF · aujourd'hui<\/div><\/div><\/div><div style=\"display:flex;flex-direction:column\"><button onClick=\"{{goCash}}\" style=\"background:#FFFFFF;border:0;padding:0;margin:0;color:#111111;text-align:left;width:100%;border-top:1px solid #E6E2DA;padding:12px 0;display:flex;justify-content:space-between;align-items:flex-start;gap:10px\"><div style=\"min-width:0\"><div style=\"font-size:15px;font-weight:600\">Cash<\/div><div style=\"font-size:12px;color:#77736B;margin-top:2px\">compte courant · 0 %<\/div><\/div><div style=\"flex:none;text-align:right\"><span style=\"white-space:nowrap;color:#111111\"><span style=\"font-size:16px;font-weight:600\">{{cashInt}}<\/span><span style=\"font-size:10px\">{{cashDec}}<\/span><span style=\"font-size:11px;font-weight:600;margin-left:4px\">Z<\/span><\/span><div style=\"font-size:12px;color:#77736B;margin-top:2px\">{{cashFr}} fr<\/div><\/div><\/button><button onClick=\"{{goInv}}\" style=\"background:#FFFFFF;border:0;padding:0;margin:0;color:#111111;text-align:left;width:100%;border-top:1px solid #E6E2DA;padding:12px 0;display:flex;justify-content:space-between;align-items:flex-start;gap:10px\"><div style=\"min-width:0\"><div style=\"font-size:15px;font-weight:600\">Pirate Island<\/div><div style=\"font-size:12px;color:#77736B;margin-top:2px\">épargne investie · {{invRate}}<\/div><\/div><div style=\"flex:none;text-align:right\"><span style=\"white-space:nowrap;color:#2F7A3B\"><span style=\"font-size:16px;font-weight:600\">{{invInt}}<\/span><span style=\"font-size:10px\">{{invDec}}<\/span><span style=\"font-size:11px;font-weight:600;margin-left:4px\">Z<\/span><\/span><div style=\"font-size:12px;color:#77736B;margin-top:2px\">{{invFr}} fr<\/div><\/div><\/button><button onClick=\"{{goSky}}\" style=\"background:#FFFFFF;border:0;padding:0;margin:0;color:#111111;text-align:left;width:100%;border-top:1px solid #E6E2DA;padding:12px 0;display:flex;justify-content:space-between;align-items:flex-start;gap:10px\"><div style=\"min-width:0\"><div style=\"font-size:15px;font-weight:600\">Sky Chest<\/div><div style=\"font-size:12px;color:#77736B;margin-top:2px\">placement à terme · {{skyDays}} jours<\/div><\/div><div style=\"flex:none;text-align:right\"><span style=\"white-space:nowrap;color:#C08A1E\"><span style=\"font-size:16px;font-weight:600\">{{skyInt}}<\/span><span style=\"font-size:10px\">{{skyDec}}<\/span><span style=\"font-size:11px;font-weight:600;margin-left:4px\">Z<\/span><\/span><div style=\"font-size:12px;color:#77736B;margin-top:2px\">{{skyFr}} fr<\/div><\/div><\/button><div style=\"border-top:1px solid #E6E2DA\"><\/div><\/div><div style=\"display:flex;flex-direction:column;gap:8px\"><div style=\"font-size:12px;color:#77736B;letter-spacing:0.08em;text-transform:uppercase;\">Mes rêves<\/div><sc-for list=\"{{goals}}\" as=\"g\" hint-placeholder-count=\"3\"><div style=\"display:flex;align-items:center;gap:8px\"><div style=\"flex:1;min-width:0;display:flex;flex-direction:column;gap:4px\"><div style=\"font-size:14px;white-space:nowrap\"><span style=\"font-weight:600\">{{g.name}}<\/span> <span style=\"font-size:12px;color:#77736B\">{{g.price}} Z<\/span><\/div><div style=\"height:4px;background:#ECE9E2\"><div style=\"height:100%;width:{{g.pct}};background:#111111\"><\/div><\/div><\/div><span style=\"flex:none;width:120px;text-align:right;font-size:13px;font-weight:600;color:#2F7A3B;white-space:nowrap\">{{g.eta}}<\/span><\/div><\/sc-for><\/div><\/div><\/sc-if><sc-if value=\"{{pSky}}\" hint-placeholder-val=\"{{false}}\"><div style=\"box-sizing:border-box;padding:18px 22px 26px;display:flex;flex-direction:column;gap:14px\"><div style=\"display:flex;flex-direction:column;gap:2px\"><button onClick=\"{{goHome}}\" style=\"background:#FFFFFF;border:0;padding:0;margin:0;color:#111111;text-align:left;width:100%;font-size:13px;color:#77736B;width:auto;align-self:flex-start;padding:2px 0 10px\">‹ Retour<\/button><div style=\"font-size:20px;font-weight:600\">Sky Chest<\/div><div style=\"font-size:12px;color:#77736B\">placement à terme<\/div><\/div><div><span style=\"white-space:nowrap;color:#C08A1E\"><span style=\"font-size:32px;font-weight:600\">{{skyInt}}<\/span><span style=\"font-size:10px\">{{skyDec}}<\/span><span style=\"font-size:19px;font-weight:600;margin-left:4px\">Z<\/span><\/span><div style=\"font-size:12px;color:#77736B;margin-top:4px\">{{skyFr}} fr · bloqué · s'ouvre dans {{skyDays}} jours<\/div><\/div><div style=\"display:flex;flex-direction:column;gap:6px\"><div style=\"font-size:12px;color:#77736B;letter-spacing:0.08em;text-transform:uppercase;\">Depuis le début<\/div><div style=\"display:flex;align-items:flex-end;gap:2px;height:120px;border-bottom:1px solid #111111\"><sc-for list=\"{{skyBars}}\" as=\"b\" hint-placeholder-count=\"52\"><div style=\"flex:1;height:{{b.h}};background:{{b.bg}};border-top:{{b.bd}};box-sizing:border-box\"><\/div><\/sc-for><\/div><div style=\"position:relative;height:16px;font-size:11px;color:#77736B\"><span style=\"position:absolute;left:0\">jour 1<\/span><span style=\"position:absolute;left:{{todayPos}};white-space:nowrap\">↑ aujourd'hui<\/span><span style=\"position:absolute;right:0\">jour 365 ?<\/span><\/div><\/div><div style=\"font-size:13px;line-height:1.55;\">1 fr le premier jour, 150 fr le jour 365. Bloqué.<\/div><div style=\"border-top:1px solid #E6E2DA;padding-top:12px;font-size:13px\">Le même franc sur un vrai compte à 5 % : <b>{{real5}} fr<\/b> aujourd'hui.<\/div><\/div><\/sc-if><sc-if value=\"{{pInv}}\" hint-placeholder-val=\"{{false}}\"><div style=\"box-sizing:border-box;padding:18px 22px 26px;display:flex;flex-direction:column;gap:14px\"><div style=\"display:flex;flex-direction:column;gap:2px\"><button onClick=\"{{goHome}}\" style=\"background:#FFFFFF;border:0;padding:0;margin:0;color:#111111;text-align:left;width:100%;font-size:13px;color:#77736B;width:auto;align-self:flex-start;padding:2px 0 10px\">‹ Retour<\/button><div style=\"font-size:20px;font-weight:600\">Pirate Island<\/div><div style=\"font-size:12px;color:#77736B\">épargne investie · {{invRate}}<\/div><\/div><div><span style=\"white-space:nowrap;color:#2F7A3B\"><span style=\"font-size:32px;font-weight:600\">{{invInt}}<\/span><span style=\"font-size:10px\">{{invDec}}<\/span><span style=\"font-size:19px;font-weight:600;margin-left:4px\">Z<\/span><\/span><div style=\"font-size:12px;color:#77736B;margin-top:4px\">{{invFr}} fr · sortir coûte 5 %<\/div><\/div><div style=\"display:flex;flex-direction:column;gap:6px;border:1px solid #E6E2DA;padding:12px\"><div style=\"font-size:12px;color:#77736B;letter-spacing:0.08em;text-transform:uppercase;\">Cette année, 50 fr max<\/div><div style=\"display:flex;justify-content:space-between;align-items:baseline\"><span><span style=\"white-space:nowrap;color:#2F7A3B\"><span style=\"font-size:18px;font-weight:600\">{{ileInt}}<\/span><span style=\"font-size:10px\">{{ileDec}}<\/span><span style=\"font-size:11px;font-weight:600;margin-left:4px\">Z<\/span><\/span><\/span><span style=\"font-size:13px;font-weight:600\">/ 50'000 Z<\/span><\/div><div style=\"height:10px;background:#ECE9E2\"><div style=\"height:100%;width:{{gaugeW}};background:#2F7A3B\"><\/div><\/div><\/div><div style=\"display:flex;flex-direction:column\"><div style=\"font-size:12px;color:#77736B;letter-spacing:0.08em;text-transform:uppercase;padding-bottom:4px\">Chaque semaine<\/div><sc-for list=\"{{activ}}\" as=\"a\" hint-placeholder-count=\"3\"><div style=\"display:flex;justify-content:space-between;border-top:1px solid #E6E2DA;padding:9px 0;font-size:14px\"><b>{{a.name}}<\/b><span style=\"color:#2F7A3B;font-weight:600\">{{a.z}}<\/span><\/div><\/sc-for><\/div><div style=\"display:flex;flex-direction:column\"><div style=\"font-size:12px;color:#77736B;letter-spacing:0.08em;text-transform:uppercase;padding-bottom:4px\">Actifs<\/div><sc-for list=\"{{trees}}\" as=\"t\" hint-placeholder-count=\"3\"><div style=\"display:flex;justify-content:space-between;gap:8px;border-top:1px solid #E6E2DA;padding:9px 0\"><div><div style=\"font-size:14px;font-weight:600\">{{t.name}} <span style=\"font-weight:400;color:#77736B\">{{t.count}} / {{t.max}} places<\/span><\/div><div style=\"font-size:11px;color:#77736B\">{{t.price}} Z pièce · {{t.rate}}<\/div><\/div><div style=\"text-align:right;flex:none\"><div style=\"font-size:13px;font-weight:600;color:#2F7A3B\">{{t.gain}}<\/div><div style=\"font-size:11px;color:#77736B\">{{t.val}} Z<\/div><\/div><\/div><\/sc-for><\/div><div style=\"display:flex;flex-direction:column\"><div style=\"font-size:12px;color:#77736B;letter-spacing:0.08em;text-transform:uppercase;padding-bottom:4px;color:#B23A3A\">Passifs<\/div><div style=\"display:flex;justify-content:space-between;gap:8px;border-top:1px solid #E6E2DA;padding:9px 0\"><div><div style=\"font-size:14px;font-weight:600\">{{hat.name}}<\/div><div style=\"font-size:11px;color:#77736B\">acheté {{hat.price}} Z · coûte chaque année<\/div><\/div><div style=\"flex:none;font-size:13px;font-weight:600;color:#B23A3A\">{{hat.cost}}<\/div><\/div><div style=\"border-top:1px solid #E6E2DA;padding:9px 0 4px;font-size:14px;font-weight:600\">Lamborghini <span style=\"font-weight:400;color:#77736B\">en boutique · 60'000 Z<\/span><\/div><div style=\"display:flex;justify-content:space-between;font-size:13px;padding:2px 0\"><span>la garder<\/span><b style=\"color:#B23A3A\">−6'000 / an<\/b><\/div><div style=\"display:flex;justify-content:space-between;font-size:13px;padding:2px 0 8px\"><span>la louer<\/span><b style=\"color:#2F7A3B\">+4'000 / an<\/b><\/div><\/div><div style=\"display:flex;flex-direction:column\"><div style=\"font-size:12px;color:#77736B;letter-spacing:0.08em;text-transform:uppercase;padding-bottom:4px\">Mouvements<\/div><sc-for list=\"{{piMoves}}\" as=\"m\" hint-placeholder-count=\"4\"><div style=\"display:flex;justify-content:space-between;border-top:1px solid #E6E2DA;padding:9px 0;font-size:13px\"><span>{{m.name}}<\/span><span style=\"font-weight:600;color:{{m.c}}\">{{m.z}}<\/span><\/div><\/sc-for><\/div><div style=\"font-size:13px;line-height:1.55;color:#77736B;font-size:12px\">Revendre : tu récupères {{sell}}.<\/div><\/div><\/sc-if><sc-if value=\"{{pCash}}\" hint-placeholder-val=\"{{false}}\"><div style=\"box-sizing:border-box;padding:18px 22px 26px;display:flex;flex-direction:column;gap:14px\"><div style=\"display:flex;flex-direction:column;gap:2px\"><button onClick=\"{{goHome}}\" style=\"background:#FFFFFF;border:0;padding:0;margin:0;color:#111111;text-align:left;width:100%;font-size:13px;color:#77736B;width:auto;align-self:flex-start;padding:2px 0 10px\">‹ Retour<\/button><div style=\"font-size:20px;font-weight:600\">Cash<\/div><div style=\"font-size:12px;color:#77736B\">compte courant · 0 %<\/div><\/div><div><span style=\"white-space:nowrap;color:#111111\"><span style=\"font-size:32px;font-weight:600\">{{cashInt}}<\/span><span style=\"font-size:10px\">{{cashDec}}<\/span><span style=\"font-size:19px;font-weight:600;margin-left:4px\">Z<\/span><\/span><div style=\"font-size:12px;color:#77736B;margin-top:4px\">{{cashFr}} fr<\/div><\/div><div style=\"display:flex;flex-direction:column\"><div style=\"display:flex;justify-content:space-between;border-top:1px solid #E6E2DA;padding:9px 0;font-size:14px\"><span>à garder (précaution)<\/span><b>{{keepFr}} fr<\/b><\/div><div style=\"display:flex;justify-content:space-between;border-top:1px solid #E6E2DA;border-bottom:1px solid #E6E2DA;padding:9px 0;font-size:14px\"><span>peut aller sur Pirate Island<\/span><b style=\"color:#2F7A3B\">{{dormFr}} fr<\/b><\/div><\/div><div style=\"display:flex;flex-direction:column\"><div style=\"font-size:12px;color:#77736B;letter-spacing:0.08em;text-transform:uppercase;padding-bottom:4px\">Vraie vie<\/div><sc-for list=\"{{moves}}\" as=\"m\" hint-placeholder-count=\"3\"><div style=\"display:flex;justify-content:space-between;border-top:1px solid #E6E2DA;padding:9px 0;font-size:13px\"><span>{{m.name}}<\/span><span style=\"font-weight:600;color:{{m.c}}\">{{m.z}}<\/span><\/div><\/sc-for><\/div><div style=\"display:flex;flex-direction:column\"><div style=\"font-size:12px;color:#77736B;letter-spacing:0.08em;text-transform:uppercase;padding-bottom:4px\">Pirate Island<\/div><sc-for list=\"{{movesPi}}\" as=\"m\" hint-placeholder-count=\"1\"><div style=\"display:flex;justify-content:space-between;border-top:1px solid #E6E2DA;padding:9px 0;font-size:13px\"><span>{{m.name}}<\/span><span style=\"font-weight:600;color:{{m.c}}\">{{m.z}}<\/span><\/div><\/sc-for><\/div><\/div><\/sc-if><sc-if value=\"{{pSim}}\" hint-placeholder-val=\"{{false}}\"><div style=\"box-sizing:border-box;padding:18px 22px 26px;display:flex;flex-direction:column;gap:14px\"><div style=\"display:flex;flex-direction:column;gap:2px\"><div style=\"font-size:20px;font-weight:600\">Simulateur<\/div><\/div><div style=\"font-size:16px;font-weight:600;color:{{simFg}}\">{{simWhen}}<\/div><div style=\"display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px\"><sc-for list=\"{{speeds}}\" as=\"sp\" hint-placeholder-count=\"4\"><button onClick=\"{{sp.pick}}\" style=\"height:38px;border:1px solid #111111;font-size:12px;font-weight:600;background:{{sp.bg}};color:{{sp.fg}}\">{{sp.label}}<\/button><\/sc-for><\/div><div style=\"border:1px solid #E6E2DA;padding:14px;display:flex;flex-direction:column;gap:12px\"><div><div style=\"display:flex;align-items:baseline;gap:2px;color:{{simFg}}\"><span style=\"font-size:28px;font-weight:600\">{{mTot}}<\/span><span style=\"font-size:10px\">{{mTotDec}}<\/span><span style=\"font-size:16px;font-weight:600;margin-left:4px\">Z<\/span><\/div><div style=\"font-size:12px;color:#77736B;margin-top:2px\">{{mTotFr}} fr<\/div><\/div><div style=\"display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px;font-size:11px;color:#77736B\"><div style=\"display:flex;flex-direction:column;gap:1px\"><span>Cash<\/span><b style=\"font-size:14px;color:#111111\">{{mCash}}<\/b><span>{{mCashFr}} fr<\/span><\/div><div style=\"display:flex;flex-direction:column;gap:1px\"><span>Pirate Island<\/span><b style=\"font-size:14px;color:#2F7A3B\">{{mInv}}<\/b><span>{{mInvFr}} fr<\/span><\/div><div style=\"display:flex;flex-direction:column;gap:1px\"><span>Sky Chest<\/span><b style=\"font-size:14px;color:#C08A1E\">{{mSky}}<\/b><span>{{mSkyFr}} fr<\/span><\/div><\/div><div style=\"border-top:1px solid #E6E2DA;padding-top:8px;display:flex;flex-direction:column;gap:3px;font-size:13px\"><div style=\"display:flex;justify-content:space-between\"><span>poche + missions<\/span><b style=\"color:#2F7A3B\">+{{mWork}} fr<\/b><\/div><div style=\"display:flex;justify-content:space-between\"><span>Pirate Island<\/span><b style=\"color:#2F7A3B\">+{{mIle}} fr<\/b><\/div><div style=\"display:flex;justify-content:space-between\"><span>dépensé<\/span><b style=\"color:#B23A3A\">−{{mSpent}} fr<\/b><\/div><\/div><div style=\"font-size:11px;color:#77736B\">Pirate Island cette année : {{mEarnFr}} / 50 fr max<\/div><div style=\"height:6px;background:#ECE9E2\"><div style=\"height:100%;width:{{mGauge}};background:#2F7A3B\"><\/div><\/div><sc-if value=\"{{mDry}}\" hint-placeholder-val=\"{{false}}\"><div style=\"font-size:12px;color:#B23A3A;font-weight:600\">à sec : tu dépenses plus que tu gagnes<\/div><\/sc-if><\/div><div style=\"display:flex;flex-direction:column\"><sc-for list=\"{{steps}}\" as=\"st\" hint-placeholder-count=\"3\"><div style=\"display:flex;align-items:center;gap:8px;border-top:1px solid #E6E2DA;padding:8px 0\"><div style=\"flex:1;font-size:14px\">{{st.label}}<\/div><button onClick=\"{{st.minus}}\" style=\"width:36px;height:36px;border:1px solid #111111;background:#FFFFFF;font-size:16px\">−<\/button><div style=\"width:74px;text-align:center;font-size:14px;font-weight:600;color:{{st.col}}\">{{st.val}}<div style=\"font-size:10px;font-weight:400;color:#77736B\">{{st.unit}}<\/div><\/div><button onClick=\"{{st.plus}}\" style=\"width:36px;height:36px;border:1px solid #111111;background:#FFFFFF;font-size:16px\">+<\/button><\/div><\/sc-for><div style=\"display:flex;align-items:center;gap:8px;border-top:1px solid #E6E2DA;padding:8px 0\"><div style=\"flex:1;font-size:14px\">Auto-investir<div style=\"font-size:11px;color:#77736B\">garder {{floorTxt}} fr de cash<\/div><\/div><button onClick=\"{{floorMinus}}\" style=\"width:36px;height:36px;border:1px solid #111111;background:#FFFFFF;font-size:16px\">−<\/button><button onClick=\"{{floorPlus}}\" style=\"width:36px;height:36px;border:1px solid #111111;background:#FFFFFF;font-size:16px\">+<\/button><button onClick=\"{{toggleAuto}}\" style=\"width:52px;height:36px;border:1px solid #111111;font-size:13px;font-weight:600;background:{{autoBg}};color:{{autoFg}}\">{{autoTxt}}<\/button><\/div><div style=\"display:flex;align-items:center;gap:8px;border-top:1px solid #E6E2DA;border-bottom:1px solid #E6E2DA;padding:10px 0;color:#77736B\"><div style=\"flex:1;font-size:14px\">Sky Chest<\/div><div style=\"font-size:12px\">{{mSkyTxt}}<\/div><\/div><\/div><div style=\"display:flex;flex-direction:column;gap:6px\"><div style=\"font-size:12px;color:#77736B;letter-spacing:0.08em;text-transform:uppercase;\">Ton argent chaque mois<\/div><div style=\"display:flex;align-items:flex-end;gap:2px;height:110px;border-bottom:1px solid #111111\"><sc-for list=\"{{hist}}\" as=\"h\" hint-placeholder-count=\"12\"><div style=\"flex:1;max-width:18px;height:100%;display:flex;flex-direction:column;justify-content:flex-end;position:relative\"><div style=\"height:{{h.h}};display:flex;flex-direction:column\"><div style=\"height:{{h.s}};background:#C08A1E\"><\/div><div style=\"height:{{h.i}};background:#2F7A3B\"><\/div><div style=\"height:{{h.c}};background:#9A958C\"><\/div><\/div><span style=\"position:absolute;top:100%;left:0;margin-top:3px;font-size:10px;color:#77736B;white-space:nowrap\">{{h.lab}}<\/span><\/div><\/sc-for><\/div><div style=\"height:12px\"><\/div><div style=\"display:flex;gap:12px;font-size:11px;color:#77736B\"><span><span style=\"display:inline-block;width:9px;height:9px;background:#9A958C\"><\/span> Cash<\/span><span><span style=\"display:inline-block;width:9px;height:9px;background:#2F7A3B\"><\/span> Pirate Island<\/span><span><span style=\"display:inline-block;width:9px;height:9px;background:#C08A1E\"><\/span> Sky Chest<\/span><\/div><\/div><div style=\"display:flex;flex-direction:column;gap:8px\"><div style=\"font-size:12px;color:#77736B;letter-spacing:0.08em;text-transform:uppercase;\">Mes rêves<\/div><sc-for list=\"{{mGoals}}\" as=\"g\" hint-placeholder-count=\"3\"><div style=\"display:flex;flex-direction:column;gap:4px\"><div style=\"font-size:13px\"><b>{{g.name}}<\/b> <span style=\"color:#77736B\">{{g.price}} Z<\/span><\/div><div style=\"height:4px;background:#ECE9E2\"><div style=\"height:100%;width:{{g.pct}};background:{{simFg}}\"><\/div><\/div><\/div><\/sc-for><\/div><\/div><\/sc-if><sc-if value=\"{{pMis}}\" hint-placeholder-val=\"{{false}}\"><div style=\"box-sizing:border-box;padding:18px 22px 26px;display:flex;flex-direction:column;gap:14px\"><div style=\"display:flex;flex-direction:column;gap:2px\"><div style=\"font-size:20px;font-weight:600\">Missions<\/div><div style=\"font-size:12px;color:#77736B\">tes petits boulots, en vrais francs<\/div><\/div><div style=\"display:flex;flex-direction:column;gap:6px\"><div style=\"font-size:12px;color:#77736B;letter-spacing:0.08em;text-transform:uppercase;\">Gagné cette année<\/div><div style=\"display:flex;height:22px\"><div style=\"width:{{misW}};background:#111111\"><\/div><div style=\"width:{{ileW2}};background:#2F7A3B;min-width:3px\"><\/div><\/div><div style=\"display:flex;justify-content:space-between;font-size:12px\"><span><b>{{misFr}} fr<\/b> en missions<\/span><span style=\"color:#2F7A3B\"><b>{{ileFr}} fr<\/b> Pirate Island<\/span><\/div><\/div><div style=\"display:flex;flex-direction:column\"><sc-for list=\"{{missions}}\" as=\"m\" hint-placeholder-count=\"5\"><div style=\"display:flex;justify-content:space-between;gap:10px;border-top:1px solid #E6E2DA;padding:10px 0\"><div style=\"min-width:0\"><div style=\"font-size:14px;font-weight:600\">{{m.name}}<\/div><div style=\"font-size:11px;color:#77736B\">à ramener : {{m.note}}<\/div><\/div><div style=\"flex:none;text-align:right\"><div style=\"font-size:14px;font-weight:600\">~ {{m.gain}}<\/div><div style=\"font-size:11px;font-weight:600;color:{{m.stc}}\">{{m.st}}<\/div><\/div><\/div><\/sc-for><div style=\"border-top:1px solid #E6E2DA\"><\/div><\/div><button onClick=\"{{toggleForm}}\" style=\"height:42px;border:1px solid #111111;background:#FFFFFF;font-size:14px;font-weight:600\">Noter une mission faite<\/button><sc-if value=\"{{form}}\" hint-placeholder-val=\"{{false}}\"><div style=\"display:flex;flex-direction:column;gap:8px;border:1px solid #E6E2DA;padding:12px\"><div style=\"font-size:12px;color:#77736B\">Qu'est-ce que tu as fait ?<\/div><div style=\"height:70px;border:1px solid #E6E2DA\"><\/div><div style=\"display:flex;gap:8px\"><div style=\"flex:1;height:44px;border:1px dashed #C9C5BC;font-size:12px;color:#77736B;display:flex;align-items:center;justify-content:center\">+ photo<\/div><div style=\"flex:1;height:44px;background:#111111;color:#FFFFFF;font-size:13px;font-weight:600;display:flex;align-items:center;justify-content:center\">Envoyer à la banque<\/div><\/div><\/div><\/sc-if><\/div><\/sc-if><\/div><div style=\"flex:none;height:60px;border-top:1px solid #E6E2DA;display:grid;grid-template-columns:1fr 1fr 1fr 1.25fr;align-items:stretch;background:#FFFFFF\"><button onClick=\"{{goHome}}\" style=\"background:#FFFFFF;border:0;border-top:3px solid {{tHome}};font-size:12px;font-weight:600;color:{{fHome}};height:100%\">Comptes<\/button><button onClick=\"{{goSim}}\" style=\"background:#FFFFFF;border:0;border-top:3px solid {{tSim}};font-size:12px;font-weight:600;color:{{fSim}};height:100%\">Simulateur<\/button><button onClick=\"{{goMis}}\" style=\"background:#FFFFFF;border:0;border-top:3px solid {{tMis}};font-size:12px;font-weight:600;color:{{fMis}};height:100%\">Missions<\/button><div style=\"padding:9px 10px 9px 4px\"><button style=\"width:100%;height:100%;border:0;background:#111111;color:#FFFFFF;font-size:12px;font-weight:600\">Pirate Island (1)<\/button><\/div><\/div><\/div>\n<\/x-dc>\n<script type=\"text/x-dc\" data-dc-script data-props='{\"$preview\":{\"width\":390,\"height\":844}}'>\nconst THEME={\"v\": \"A\", \"page\": \"home\"};\nconst DAY=86400,WEEK=604800,MONTH=2592000,YEAR=31536000,H0=12*WEEK;\nconst CAP=50000,SELL=0.95,FLOOR=50000;\nconst TREES=[\n {k:\"fraisiers\",name:\"Fraisiers\",price:5000,max:6,rate:0.04,per:\"jour\",perS:DAY},\n {k:\"pommiers\",name:\"Pommiers\",price:20000,max:4,rate:0.05,per:\"semaine\",perS:WEEK},\n {k:\"ors\",name:\"Arbres d'or\",price:80000,max:2,rate:0.06,per:\"mois\",perS:MONTH}];\nconst OWN={fraisiers:4,pommiers:1,ors:0};\nconst MAXINV=TREES.reduce((a,t)=>a+t.max*t.price,0);\nconst HAT={name:\"Chapeau de pirate\",price:3000,cost:600};\nconst ACTIV=[[\"Quiz de la journaliste\",300],[\"Chien Money (le livre)\",300],[\"Concert\",200]];\nconst ACTW=ACTIV.reduce((a,x)=>a+x[1],0);const ACT0=ACTW*10;\nconst REAL={poche:10,boulots:20,dep:15};\nconst GOALS=[{name:\"Skateboard\",price:120000},{name:\"Vélo\",price:450000},{name:\"Mille-ionnaire\",price:1000000}];\nconst MISSIONS=[\n {name:\"Laver la voiture de Dimitri\",gain:\"20 fr\",st:\"payée\",stc:\"#2F7A3B\",note:\"photo avant / après\"},\n {name:\"Vendre de la limonade à la Sardana\",gain:\"30 fr\",st:\"envoyée\",stc:\"#C08A1E\",note:\"combien vendu, combien dépensé\"},\n {name:\"Demander à 10 adultes ce qui les embête\",gain:\"10 fr\",st:\"à faire\",stc:\"#77736B\",note:\"noter les 10 réponses\"},\n {name:\"Trouver une solution à un de ces problèmes\",gain:\"15 fr\",st:\"à faire\",stc:\"#77736B\",note:\"l'idée, un dessin, un prix\"},\n {name:\"Ranger le garage\",gain:\"15 fr\",st:\"à faire\",stc:\"#77736B\",note:\"photo\"}];\nconst MOVES=[[\"Laver la voiture\",\"+20'000\",\"#2F7A3B\"],[\"Argent de poche\",\"+10'000\",\"#2F7A3B\"],[\"Bonbons\",\"−4'500\",\"#B23A3A\"]];\nconst MOVES_PI=[[\"Mis sur Pirate Island\",\"−20'000\",\"#B23A3A\"]];\nconst PI_MOVES=[[\"Quiz de la journaliste\",\"+300\",\"#2F7A3B\"],[\"Chien Money\",\"+300\",\"#2F7A3B\"],[\"Entretien du chapeau\",\"−50\",\"#B23A3A\"],[\"Fraisiers, pommier\",\"+38\",\"#2F7A3B\"]];\nconst MIS_DONE=20000,ILE0=420;\nfunction fmt(n){const s=n<0?\"−\":\"\";return s+Math.floor(Math.abs(n)).toString().replace(/\\B(?=(\\d{3})+(?!\\d))/g,\"'\");}\nfunction dec(n){return (Math.abs(n)%1).toFixed(4).slice(1);}\nfunction fr(z){return (z/1000).toFixed(2);}\nfunction bean(t){return 1000*Math.pow(150,Math.min(1,(H0+t)/YEAR));}\nfunction when(sec){const d=Math.floor(sec/DAY);if(d<1)return \"aujourd'hui\";if(d<31)return \"dans \"+d+(d>1?\" jours\":\" jour\");\nif(d<365){const m=Math.floor(d/30.4),j=Math.floor(d-m*30.4);return \"dans \"+m+\" mois\"+(j?\" \"+j+\" j\":\"\");}\nconst y=Math.floor(d/365),m=Math.floor((d-y*365)/30.4);return \"dans \"+y+(y>1?\" ans\":\" an\")+(m?\" \"+m+\" mois\":\"\");}\nfunction soon(sec){const d=sec/DAY;if(d<1)return \"c'est bon !\";if(d<14)return \"dans \"+Math.ceil(d)+\" jours\";if(d<60)return \"dans \"+Math.round(d/7)+\" semaines\";\nif(d<730)return \"dans \"+Math.round(d/30.4)+\" mois\";return \"dans \"+(d/365).toFixed(1).replace(\".0\",\"\").replace(\".\",\",\")+\" ans\";}\nfunction invOf(o){return TREES.reduce((a,t)=>a+o[t.k]*t.price,0);}\nfunction yOf(o){return TREES.reduce((a,t)=>a+o[t.k]*t.price*t.rate,0);}\nclass Component extends DCLogic {\nconstructor(p){super(p);const T=typeof THEME!==\"undefined\"?THEME:{};\nthis.state={page:T.page||\"home\",t:0,cash:62000,ig:ACT0+ILE0-HAT.cost*0.23,earn:ACT0+ILE0,sim:null,speed:0,form:false};}\ncomponentDidMount(){this.mq=window.matchMedia(\"(prefers-reduced-motion: reduce)\");this.prev=performance.now();if(!this.mq.matches)this.iv=setInterval(()=>this.tick(),50);}\ncomponentWillUnmount(){clearInterval(this.iv);}\nnewSim(){const s=this.state;return {t:0,cash:s.cash,inv:invOf(OWN)+s.ig,capT:invOf(OWN),earn:s.earn,yi:0,work:0,ile:0,spent:0,poche:REAL.poche,boulots:REAL.boulots,dep:REAL.dep,auto:false,floor:50,dry:false,sky:bean(s.t),rate:yOf(OWN)/invOf(OWN),t0:s.t,open:false,hist:[],hm:-1};}\ntick(){const now=performance.now();const dr=Math.min(0.25,(now-this.prev)/1000);this.prev=now;const s=this.state;\nconst y=yOf(OWN)/YEAR,c=HAT.cost/YEAR;const rem=Math.max(0,CAP-s.earn);const yy=Math.min(y*dr,rem);\nconst ns={t:s.t+dr,ig:s.ig+yy-c*dr,earn:s.earn+yy};\nif(s.sim&&s.speed){const m=Object.assign({},s.sim);const dt=dr*s.speed;\n m.t+=dt;const inc=(m.poche+m.boulots)*1000/MONTH*dt,out=m.dep*1000/MONTH*dt;m.work+=inc;m.spent+=out;m.cash+=inc-out;\n const yi=Math.floor((H0+m.t)/YEAR);if(yi!==m.yi){m.yi=yi;m.earn=0;}\n let g=(m.capT*m.rate+ACTW*52)/YEAR*dt;g=Math.min(g,Math.max(0,CAP-m.earn));m.earn+=g;m.ile+=g;m.inv+=g;\n if(m.auto&&m.cash>m.floor*1000){const mv=m.cash-m.floor*1000;m.cash-=mv;m.inv+=mv;m.capT=Math.min(MAXINV,m.capT+mv);}\n if(!m.open&&H0+m.t0+m.t>=YEAR){m.open=true;m.cash+=150000;}\n m.sky=m.open?0:bean(m.t0+m.t);\n if(m.cash<0){m.cash=0;m.dry=true;}else m.dry=false;\n const mm=Math.floor(m.t/MONTH);if(mm!==m.hm){m.hm=mm;m.hist=m.hist.concat([[m.cash,m.inv,m.sky,mm]]).slice(-24);}\n ns.sim=m;}\nthis.setState(ns);}\ngo(p){const s=this.state;const o={page:p,form:false};if(p===\"sim\"&&!s.sim){o.sim=this.newSim();o.speed=0;}this.setState(o);}\npick(k){if(k===0){this.setState({sim:this.newSim(),speed:0});return;}const s=this.state;this.setState({speed:s.speed===k?0:k,sim:s.sim||this.newSim()});}\nadj(f,d){const s=this.state;const m=Object.assign({},s.sim);\n if(f===\"auto\"){m.auto=!m.auto;}else{const st={poche:5,boulots:10,dep:5,floor:10}[f],lo={poche:0,boulots:0,dep:15,floor:50}[f],hi={poche:100,boulots:300,dep:300,floor:500}[f];m[f]=Math.max(lo,Math.min(hi,m[f]+d*st));}\n this.setState({sim:m});}\nrenderVals(){const s=this.state,T=typeof THEME!==\"undefined\"?THEME:{};\nconst inv=invOf(OWN)+s.ig,sky=bean(s.t),tot=s.cash+inv+sky,left=Math.max(0,YEAR-H0-s.t);\nconst tl=fmt(tot).length,heroFs=tl<=7?30:tl<=9?26:22;\nconst dorm=Math.max(0,s.cash-FLOOR);\nconst netM=(REAL.poche+REAL.boulots-REAL.dep)*1000+yOf(OWN)/12;\nconst goals=GOALS.map(g=>{const have=s.cash+inv;const p=Math.max(0,Math.min(100,have/g.price*100));let need=g.price-have;let eta;\n if(need<=0)eta=\"c'est bon !\";else{const tmo=need/netM*MONTH;eta=tmo>left&&need-netM*left/MONTH-150000<=0?soon(left):soon(tmo>left?(need-150000)/netM*MONTH:tmo);}\n return {name:g.name,price:fmt(g.price),pct:p.toFixed(1)+\"%\",eta};});\nconst yrs=yOf(OWN)+ACTW*52;\nconst trees=TREES.map(t=>({name:t.name,count:String(OWN[t.k]),max:String(t.max),price:fmt(t.price),val:fmt(OWN[t.k]*t.price),gain:\"+\"+(t.price*t.rate/YEAR*t.perS).toFixed(t.perS<WEEK?1:0).replace(\".\",\",\")+\" / \"+t.per,rate:Math.round(t.rate*100)+\" % par an\",free:String(t.max-OWN[t.k])}));\nconst wk=Math.floor((H0+s.t)/WEEK);const skyBars=[];for(let w=0;w<52;w++){const past=w<=wk;const v=past?bean(w*WEEK-H0):0;skyBars.push({h:past?Math.max(4,v/sky*100).toFixed(1)+\"%\":\"6px\",bg:past?\"#C08A1E\":\"transparent\",bd:past?\"0\":\"1px dashed #C9C5BC\"});}\nconst real5=1000*Math.pow(1.05,(H0+s.t)/YEAR);\nconst pg=s.page;\nconst tab=(k)=>pg===k||(k===\"home\"&&(pg===\"sky\"||pg===\"inv\"||pg===\"cash\"))?\"#111111\":\"transparent\";\nconst tabFg=(k)=>pg===k||(k===\"home\"&&(pg===\"sky\"||pg===\"inv\"||pg===\"cash\"))?\"#111111\":\"#77736B\";\nconst m=s.sim||this.newSim();const mtot=m.cash+m.inv+m.sky;\nconst step=(f,label,val,unit,col)=>({label,val,unit,col,minus:()=>this.adj(f,-1),plus:()=>this.adj(f,1)});\nconst sp=[[0,\"Normal\"],[1000,\"×1000\"],[100000,\"×100k\"],[1000000,\"×1M\"]].map(([k,l])=>{const on=k===0?!s.speed:s.speed===k;return {label:l,bg:on?(k?\"#2F7A3B\":\"#111111\"):\"#FFFFFF\",fg:on?\"#FFFFFF\":\"#111111\",pick:()=>this.pick(k)};});\nconst mGoals=GOALS.map(g=>({name:g.name,price:fmt(g.price),pct:Math.max(0,Math.min(100,(m.cash+m.inv)/g.price*100)).toFixed(1)+\"%\"}));\nconst ileYear=s.earn;\nreturn {\n pHome:pg===\"home\",pSky:pg===\"sky\",pInv:pg===\"inv\",pCash:pg===\"cash\",pSim:pg===\"sim\",pMis:pg===\"mis\",\n vA:(T.v||\"A\")===\"A\",vB:T.v===\"B\",vC:T.v===\"C\",vD:T.v===\"D\",\n goHome:()=>this.go(\"home\"),goSky:()=>this.go(\"sky\"),goInv:()=>this.go(\"inv\"),goCash:()=>this.go(\"cash\"),goSim:()=>this.go(\"sim\"),goMis:()=>this.go(\"mis\"),\n tHome:tab(\"home\"),tSim:tab(\"sim\"),tMis:tab(\"mis\"),fHome:tabFg(\"home\"),fSim:tabFg(\"sim\"),fMis:tabFg(\"mis\"),\n heroFs:heroFs+\"px\",heroZ:Math.round(heroFs*0.6)+\"px\",\n totInt:fmt(tot),totDec:dec(tot),totFr:fr(tot),\n cashInt:fmt(s.cash),cashDec:dec(s.cash),cashFr:fr(s.cash),\n invInt:fmt(inv),invDec:dec(inv),invFr:fr(inv),\n skyInt:fmt(sky),skyDec:dec(sky),skyFr:fr(sky),skyDays:String(Math.ceil(left/DAY)),\n pCashW:(s.cash/tot*100).toFixed(1)+\"%\",pInvW:(inv/tot*100).toFixed(1)+\"%\",pSkyW:(sky/tot*100).toFixed(1)+\"%\",\n pCashT:Math.round(s.cash/tot*100)+\" %\",pInvT:Math.round(inv/tot*100)+\" %\",pSkyT:Math.round(sky/tot*100)+\" %\",\n invRate:\"≈ \"+Math.round(yOf(OWN)/invOf(OWN)*100)+\" % par an\",\n gaugeW:(Math.min(1,ileYear/CAP)*100).toFixed(2)+\"%\",ileInt:fmt(ileYear),ileDec:dec(ileYear),ileFr:fr(ileYear),capLeftFr:fr(Math.max(0,CAP-ileYear)),\n dormFr:fr(dorm),hasDorm:dorm>0,floorW:(Math.min(1,FLOOR/Math.max(s.cash,FLOOR))*100).toFixed(1)+\"%\",\n goals,trees,skyBars,todayPos:Math.min(62,wk/52*100).toFixed(1)+\"%\",real5:fr(real5),sky365:\"150.00\",\n hat:{name:HAT.name,price:fmt(HAT.price),cost:\"−\"+fmt(HAT.cost)+\" / an\",lost:\"+\"+fmt(HAT.price*0.12)+\" / an\"},\n activ:ACTIV.map(a=>({name:a[0],z:\"+\"+fmt(a[1])+\" / semaine\"})),\n moves:MOVES.map(x=>({name:x[0],z:x[1],c:x[2]})),movesPi:MOVES_PI.map(x=>({name:x[0],z:x[1],c:x[2]})),piMoves:PI_MOVES.map(x=>({name:x[0],z:x[1],c:x[2]})),keepFr:fr(Math.min(s.cash,FLOOR)),\n missions:MISSIONS,misFr:fr(MIS_DONE),misW:(MIS_DONE/(MIS_DONE+ileYear)*100).toFixed(1)+\"%\",ileW2:(ileYear/(MIS_DONE+ileYear)*100).toFixed(1)+\"%\",\n form:s.form,toggleForm:()=>this.setState({form:!s.form}),\n sell:Math.round(SELL*100)+\" %\",\n simWhen:when(m.t),simOn:!!s.speed,simFg:s.speed?\"#2F7A3B\":\"#111111\",speeds:sp,\n mTot:fmt(mtot),mTotDec:dec(mtot),mTotFr:fr(mtot),mCash:fmt(m.cash),mInv:fmt(m.inv),mSky:fmt(m.sky),mCashFr:fr(m.cash),mInvFr:fr(m.inv),mSkyFr:fr(m.sky),\n mWork:fr(m.work),mIle:fr(m.ile),mSpent:fr(m.spent),mGauge:(Math.min(1,m.earn/CAP)*100).toFixed(1)+\"%\",mEarnFr:fr(m.earn),\n mDry:m.dry,mGoals,mSkyTxt:m.open?\"ouvert, +150 fr\":\"s'ouvre \"+when(Math.max(0,YEAR-H0-m.t0-m.t)).replace(\"aujourd'hui\",\"aujourd'hui\"),hist:(()=>{const h=m.hist.length?m.hist:[[m.cash,m.inv,m.sky]];const mx=Math.max(1,...h.map(x=>x[0]+x[1]+x[2]));return h.map(x=>{const t=x[0]+x[1]+x[2]||1;const MO=[\"janv\",\"févr\",\"mars\",\"avr\",\"mai\",\"juin\",\"juil\",\"août\",\"sept\",\"oct\",\"nov\",\"déc\"];const mi=x[3]||0;const mo=(new Date().getMonth()+mi)%12;return {lab:mi%3===0?MO[mo]:\"\",h:(t/mx*100).toFixed(1)+\"%\",c:(x[0]/t*100).toFixed(1)+\"%\",i:(x[1]/t*100).toFixed(1)+\"%\",s:(x[2]/t*100).toFixed(1)+\"%\"};});})(),histN:String(m.hist.length),\n steps:[step(\"poche\",\"Argent de poche\",\"+\"+m.poche,\"fr / mois\",\"#2F7A3B\"),step(\"boulots\",\"Missions\",\"+\"+m.boulots,\"fr / mois\",\"#2F7A3B\"),step(\"dep\",\"Dépenses (min. 15)\",\"−\"+m.dep,\"fr / mois\",\"#B23A3A\")],\n autoTxt:m.auto?\"oui\":\"non\",autoBg:m.auto?\"#2F7A3B\":\"#FFFFFF\",autoFg:m.auto?\"#FFFFFF\":\"#111111\",toggleAuto:()=>this.adj(\"auto\",0),\n floorTxt:String(m.floor),floorMinus:()=>this.adj(\"floor\",-1),floorPlus:()=>this.adj(\"floor\",1)\n};}\n}\n\n<\/script>\n<\/body>\n<\/html>\n"};</script>
+<script>/* Mini lecteur des écrans .dc.html : rend la maquette sans le canevas. */
+(function(){
+"use strict";
+const SRC = window.DC_SOURCES;
+const comps = {};
+const headDone = {};
+
+class DCLogic{
+  constructor(props){ this.props = props || {}; this.state = {}; }
+  setState(p, cb){
+    const upd = typeof p === "function" ? p(this.state, this.props) : p;
+    this.state = Object.assign({}, this.state, upd);
+    schedule(this); if (cb) Promise.resolve().then(cb);
+  }
+  forceUpdate(){ schedule(this); }
+}
+window.DCLogic = DCLogic;
+
+function load(name){
+  if (comps[name]) return comps[name];
+  const txt = SRC[name];
+  if (txt == null) throw new Error("composant manquant " + name);
+  const doc = new DOMParser().parseFromString(txt, "text/html");
+  const xdc = doc.querySelector("x-dc");
+  const helmet = xdc.querySelector("helmet");
+  const head = helmet ? Array.from(helmet.children) : [];
+  if (helmet) helmet.remove();
+  const sc = doc.querySelector('script[type="text/x-dc"]');
+  let Cls = DCLogic;
+  if (sc){
+    // eslint-disable-next-line no-new-func
+    Cls = new Function("DCLogic", sc.textContent + "\n;return (typeof Component!=='undefined')?Component:DCLogic;")(DCLogic);
+  }
+  comps[name] = { tpl: Array.from(xdc.childNodes), head, Cls };
+  return comps[name];
+}
+function hoistHead(name){
+  if (headDone[name]) return; headDone[name] = true;
+  const c = load(name);
+  c.head.forEach(el => {
+    if (el.tagName === "LINK"){
+      const href = el.getAttribute("href");
+      if (document.querySelector('link[href="' + href + '"]')) return;
+    }
+    document.head.appendChild(el.cloneNode(true));
+  });
+}
+
+/* ---------- valeurs ---------- */
+const HOLE = /\{\{\s*([^}]*?)\s*\}\}/g;
+const WHOLE = /^\s*\{\{\s*([^}]*?)\s*\}\}\s*$/;
+function lookup(expr, scope){
+  if (expr === "true") return true;
+  if (expr === "false") return false;
+  if (expr === "null") return null;
+  if (/^-?\d+(\.\d+)?$/.test(expr)) return parseFloat(expr);
+  if (/^(['"]).*\1$/.test(expr)) return expr.slice(1, -1);
+  const parts = expr.split(".");
+  let v = scope;
+  for (const p of parts){ if (v == null) return undefined; v = v[p]; }
+  return v;
+}
+function attrVal(raw, scope){
+  const m = raw.match(WHOLE);
+  if (m) return lookup(m[1], scope);
+  return raw.replace(HOLE, (_, e) => { const v = lookup(e, scope); return v == null ? "" : String(v); });
+}
+function camel(s){ return s.replace(/-([a-z])/g, (_, c) => c.toUpperCase()); }
+const EVENTS = { onclick:"click", onmousemove:"mousemove", onmouseleave:"mouseleave", onmouseenter:"mouseenter", oninput:"input", onchange:"change", onpointerdown:"pointerdown", onplaying:"playing" };
+
+/* ---------- arbre virtuel ---------- */
+function build(nodes, scope, out, owner, path){
+  nodes.forEach((n, i) => {
+    const p = path + "." + i;
+    if (n.nodeType === 3){
+      const t = n.nodeValue;
+      if (!t.includes("{{")) { out.push({ t:"#", v:t }); return; }
+      out.push({ t:"#", v: t.replace(HOLE, (_, e) => { const v = lookup(e, scope); return v == null ? "" : String(v); }) });
+      return;
+    }
+    if (n.nodeType !== 1) return;
+    const tag = n.tagName.toLowerCase();
+    if (tag === "sc-if"){
+      const v = attrVal(n.getAttribute("value") || "", scope);
+      const kids = [];
+      if (v) build(Array.from(n.childNodes), scope, kids, owner, p);
+      out.push({ t:"@frag", key:p, kids });
+      return;
+    }
+    if (tag === "sc-for"){
+      const list = attrVal(n.getAttribute("list") || "", scope) || [];
+      const as = n.getAttribute("as") || "item";
+      const kids = [];
+      list.forEach((item, idx) => {
+        const s = Object.create(scope); s[as] = item; s.$index = idx;
+        const sub = [];
+        build(Array.from(n.childNodes), s, sub, owner, p + "[" + idx + "]");
+        kids.push({ t:"@frag", key:p + "[" + idx + "]", kids: sub });
+      });
+      out.push({ t:"@frag", key:p + "*", kids });
+      return;
+    }
+    if (tag === "dc-import"){
+      const props = {};
+      let cname = null;
+      Array.from(n.attributes).forEach(a => {
+        if (a.name === "name"){ cname = a.value; return; }
+        if (a.name.startsWith("hint-")) return;
+        props[camel(a.name)] = attrVal(a.value, scope);
+      });
+      out.push({ t:"@comp", name:cname, props, key:p });
+      return;
+    }
+    const attrs = {}, ev = {};
+    Array.from(n.attributes).forEach(a => {
+      const nm = a.name;
+      if (EVENTS[nm]) { ev[EVENTS[nm]] = attrVal(a.value, scope); return; }
+      attrs[nm] = attrVal(a.value, scope);
+    });
+    const kids = [];
+    build(Array.from(n.childNodes), scope, kids, owner, p);
+    out.push({ t:tag, attrs, ev, kids });
+  });
+}
+function flatten(list, out){
+  list.forEach(v => { if (v.t === "@frag") flatten(v.kids, out); else out.push(v); });
+  return out;
+}
+
+/* ---------- application sur le vrai DOM ---------- */
+function setAttrs(el, attrs){
+  const old = el.__a || {};
+  for (const k in old) if (!(k in attrs)) el.removeAttribute(k);
+  for (const k in attrs){
+    let v = attrs[k];
+    if (v === false || v == null){ el.removeAttribute(k); continue; }
+    if (v === true) v = "";
+    v = String(v);
+    if (old[k] === v) continue;
+    if (k === "style") el.style.cssText = v;
+    else el.setAttribute(k, v);
+  }
+  el.__a = Object.assign({}, attrs, Object.fromEntries(Object.entries(attrs).map(([k, v]) => [k, v === true ? "" : String(v)])));
+}
+function setEvents(el, ev){
+  el.__ev = el.__ev || {};
+  for (const type in ev){
+    if (!el.__ev[type]){
+      el.addEventListener(type, e => { const f = el.__ev[type]; if (typeof f === "function") f(e); });
+    }
+  }
+  el.__ev = Object.assign(el.__ev, ev);
+  for (const type in el.__ev) if (!(type in ev)) el.__ev[type] = null;
+}
+function create(v, owner){
+  if (v.t === "#") return document.createTextNode(v.v);
+  if (v.t === "@comp"){
+    const host = document.createElement("dc-host");
+    host.style.display = "contents";
+    mount(v.name, v.props, host, owner);
+    return host;
+  }
+  const el = document.createElement(v.t);
+  setAttrs(el, v.attrs); setEvents(el, v.ev);
+  patchKids(el, v.kids, owner);
+  if (v.t === "video" && el.hasAttribute("autoplay")) { el.muted = true; const pl = el.play(); if (pl && pl.catch) pl.catch(()=>{}); }
+  return el;
+}
+function same(node, v){
+  if (v.t === "#") return node.nodeType === 3;
+  if (v.t === "@comp") return node.tagName === "DC-HOST" && node.__inst && node.__inst.__name === v.name;
+  return node.nodeType === 1 && node.tagName.toLowerCase() === v.t;
+}
+function patchKids(parent, vkids, owner){
+  const flat = flatten(vkids, []);
+  const nodes = Array.from(parent.childNodes);
+  flat.forEach((v, i) => {
+    const node = nodes[i];
+    if (node && same(node, v)){
+      if (v.t === "#"){ if (node.nodeValue !== v.v) node.nodeValue = v.v; }
+      else if (v.t === "@comp"){ const inst = node.__inst; inst.props = v.props; render(inst); }
+      else { setAttrs(node, v.attrs); setEvents(node, v.ev); patchKids(node, v.kids, owner); }
+    } else {
+      const fresh = create(v, owner);
+      if (node){ unmountTree(node); parent.replaceChild(fresh, node); }
+      else parent.appendChild(fresh);
+      nodes[i] = fresh;
+    }
+  });
+  for (let i = nodes.length - 1; i >= flat.length; i--){ unmountTree(nodes[i]); parent.removeChild(nodes[i]); }
+}
+function unmountTree(node){
+  if (node.nodeType !== 1) return;
+  node.querySelectorAll("dc-host").forEach(h => { if (h.__inst && h.__inst.componentWillUnmount) try { h.__inst.componentWillUnmount(); } catch(e){} });
+  if (node.tagName === "DC-HOST" && node.__inst && node.__inst.componentWillUnmount) try { node.__inst.componentWillUnmount(); } catch(e){}
+  if (node.tagName === "VIDEO" || node.tagName === "AUDIO") try { node.pause(); } catch(e){}
+}
+
+/* ---------- composants ---------- */
+function mount(name, props, host, owner){
+  hoistHead(name);
+  const c = load(name);
+  const inst = new c.Cls(props || {});
+  if (!inst.state) inst.state = {};
+  inst.__name = name; inst.__host = host;
+  host.__inst = inst;
+  render(inst);
+  if (inst.componentDidMount) setTimeout(() => { try { inst.componentDidMount(); } catch(e){ console.error(e); } }, 0);
+  return inst;
+}
+function render(inst){
+  const c = load(inst.__name);
+  let vals = {};
+  try { vals = inst.renderVals ? inst.renderVals() : {}; } catch(e){ console.error(e); }
+  const out = [];
+  build(c.tpl, vals, out, inst, "r");
+  patchKids(inst.__host, out, inst);
+}
+const pending = new Set();
+let queued = false;
+function schedule(inst){
+  if (!inst.__host) return;
+  pending.add(inst);
+  if (queued) return; queued = true;
+  Promise.resolve().then(() => {
+    queued = false;
+    const list = Array.from(pending); pending.clear();
+    list.forEach(i => { if (i.__host && i.__host.isConnected) render(i); });
+  });
+}
+
+/* ---------- démarrage, mise à l'échelle ---------- */
+window.addEventListener("DOMContentLoaded", () => {
+  const stage = document.getElementById("stage");
+  const host = document.createElement("dc-host");
+  host.style.display = "contents";
+  stage.appendChild(host);
+  let mainInst = null;
+  const wake = () => { try { if (mainInst && mainInst.music) mainInst.music(); } catch(e){} };
+  ["pointerdown","touchend","keydown","click"].forEach(t => document.addEventListener(t, wake, { passive: true }));
+  const start = document.getElementById("start");
+  function begin(){
+    if (mainInst) return;
+    const S = window.DC_START || {};
+    // Le son doit partir pendant le toucher lui-meme, sinon le telephone le bloque.
+    try {
+      const mu = new Audio(S.music); mu.loop = true; mu.volume = S.vol || 0.7;
+      const p = mu.play(); if (p && p.catch) p.catch(()=>{});
+      window.__preMusic = mu;
+      const sv = new Audio(S.valid); sv.muted = true;
+      const q = sv.play();
+      const reset = () => { try { sv.pause(); sv.currentTime = 0; sv.muted = false; } catch(e){} };
+      if (q && q.then) q.then(reset, reset); else reset();
+      window.__preValid = sv;
+      const AC = window.AudioContext || window.webkitAudioContext;
+      if (AC){ const a = new AC(); if (a.resume) a.resume(); window.__preAC = a; }
+    } catch(e){}
+    start.remove();
+    mainInst = mount(window.DC_MAIN, {}, host, null);
+  }
+  start.addEventListener("click", begin);
+  function fit(){
+    const W = 390, H = 844;
+    const vw = window.innerWidth, vh = window.innerHeight;
+    const phone = vw < 600 && vh > vw;
+    let s, h;
+    if (phone){ s = vw / W; h = vh / s; }
+    else { s = Math.min(vw / W, vh / H); h = H; }
+    stage.style.height = h + "px";
+    stage.style.transform = "scale(" + s + ")";
+    stage.style.left = Math.round((vw - W * s) / 2) + "px";
+    stage.style.top = phone ? "0px" : Math.round((vh - H * s) / 2) + "px";
+  }
+  fit(); window.addEventListener("resize", fit);
+});
+})();
+</script>
+</head>
+<body>
+<div id="stage"><button id="start" type="button" aria-label="Commencer"><span>Toucher pour commencer</span></button></div>
+</body>
+</html>
